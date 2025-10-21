@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You ❤️</title>
+    <style>
+        /* General Setup */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fce4ec; /* Light pink background */
+            overflow: hidden; /* Hide overflow from confetti */
+            position: relative;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 10; 
+            position: relative;
+        }
+
+        h1 {
+            color: #d81b60; /* Deep pink for the question */
+            margin-bottom: 25px;
+        }
+
+        /* Button Styling and Movement */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative; 
+            height: 50px; 
+            width: 200px; 
+            margin: 0 auto;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #yes-btn {
+            background-color: #4CAF50; /* Green */
+            color: white;
+            position: absolute;
+            left: 0; 
+        }
+
+        #no-btn {
+            background-color: #f44336; /* Red */
+            color: white;
+            position: absolute; 
+            left: 120px; 
+            top: 0;
+            transition: none; 
+        }
+
+        /* --- Modal Styles --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000; /* Above everything else */
+            opacity: 0; /* Start hidden */
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px 40px; 
+            border-radius: 20px; 
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            max-width: 90%;
+            width: 350px; /* Adjusted width since images are gone */
+            transform: scale(0.9); 
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.visible .modal-content {
+            transform: scale(1); 
+        }
+
+        /* Small image styles removed */
+
+        .modal-content h2 {
+            color: #d81b60; 
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        #okay-btn {
+            background-color: #ffab00; 
+            color: white;
+            font-size: 18px;
+            padding: 12px 30px;
+            border-radius: 10px; 
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        #okay-btn:hover {
+            background-color: #e69100;
+        }
+
+        /* Confetti and Heart Styles (kept the same) */
+        .confetti-container {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; 
+            overflow: hidden; 
+            z-index: 9999; 
+            display: none; 
+        }
+
+        .confetti, .heart {
+            position: absolute;
+            opacity: 0;
+            animation: fall 1.2s forwards ease-out; 
+            transform-origin: center center;
+        }
+
+        .confetti {
+            width: 10px;
+            height: 10px;
+            background-color: hsl(var(--hue), 70%, 50%); 
+            transform: rotateZ(var(--rotation, 0deg)); 
+        }
+        
+        .heart {
+            width: 15px;
+            height: 15px;
+            background-color: #f44336; 
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 70% 57%, 79% 91%, 50% 70%, 21% 91%, 30% 57%, 2% 35%, 39% 35%);
+            animation: fall 1.2s forwards ease-out; 
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) scale(0.8) rotateZ(var(--rotation, 0deg));
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) scale(1) rotateZ(var(--rotation, 0deg));
+                opacity: 0; 
+            }
+        }
+
+        .byy {
+            bottom: 10px;
+            font-size: 14px;
+            color: #888;
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="confetti-container" id="confetti-effect"></div>
+
+    <div class="container">
+        <h1 id="question">Do I have a chance with you, Miss Dano? 🥺</h1> 
+
+        <div class="buttons">
+            <button id="yes-btn" class="btn">Yes</button>
+            <button id="no-btn" class="btn">No</button>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>THANK YOU!! I knew you'd say YES! 🥰</h2>
+            <p>This is the start of something awesome. I can't wait to see what the future holds for us. ❤️</p>
+            <button id="okay-btn">OKAY!</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const questionContainer = document.querySelector('.container');
+        const confettiContainer = document.getElementById('confetti-effect');
+        const successModal = document.getElementById('success-modal');
+        const okayBtn = document.getElementById('okay-btn');
+
+        function moveNoButton() {
+            const buttonsDiv = document.querySelector('.buttons');
+            const areaWidth = buttonsDiv.clientWidth - noBtn.offsetWidth;
+            const newX = Math.random() * areaWidth;
+            noBtn.style.left = `${newX}px`;
+        }
+
+        function createConfetti() {
+            const numPieces = 80; 
+            confettiContainer.style.display = 'block'; 
+
+            for (let i = 0; i < numPieces; i++) {
+                const isHeart = i < 20; 
+                const element = document.createElement('div');
+                
+                if (isHeart) {
+                    element.classList.add('heart');
+                } else {
+                    element.classList.add('confetti');
+                    element.style.setProperty('--hue', `${Math.random() * 360}`); 
+                }
+                
+                element.style.left = `${Math.random() * 100}vw`; 
+                element.style.animationDelay = `${Math.random() * 0.4}s`; 
+                element.style.setProperty('--rotation', `${Math.random() * 360}deg`); 
+
+                confettiContainer.appendChild(element);
+            }
+
+            setTimeout(() => {
+                confettiContainer.style.display = 'none';
+                confettiContainer.innerHTML = ''; 
+            }, 1300); 
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('click', moveNoButton); 
+
+        yesBtn.addEventListener('click', () => {
+            createConfetti();
+            questionContainer.style.display = 'none';
+            successModal.classList.add('visible');
+        });
+
+        okayBtn.addEventListener('click', () => {
+            successModal.classList.remove('visible');
+            // window.location.reload(); // Uncomment this line if you want the page to reset after clicking OKAY!
+        });
+    </script>
+
+</body>
+<footer>
+    <h1 class="byy">By Andrei Ramos</h1>
+</footer>
+</html>
